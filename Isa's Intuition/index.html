@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isa's Intuition Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FFF8F0;
+    --warm-white: #FFFDF9;
+    --blush: #F4A7B9;
+    --rose: #E8728A;
+    --deep-rose: #C94F68;
+    --butter: #F9E4A0;
+    --golden: #F2C94C;
+    --amber: #E0973A;
+    --sage: #8BAF7C;
+    --mint: #B8D8C8;
+    --teal: #4A9B8E;
+    --lavender: #C8B4E8;
+    --lilac: #9B7EC8;
+    --brown: #6B3D2E;
+    --dark-brown: #3D1F12;
+    --text-dark: #2C1810;
+    --text-mid: #5A3828;
+    --text-light: #8B6355;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,248,240,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px dashed var(--blush);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+
+  .nav-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: var(--deep-rose);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--deep-rose); }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    background: linear-gradient(160deg, #FFF8F0 0%, #FDE8F0 40%, #FFF3D4 100%);
+    overflow: hidden;
+  }
+
+  .hero-deco {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+
+  .deco-1 { width: 400px; height: 400px; background: var(--blush); top: -100px; right: -120px; }
+  .deco-2 { width: 300px; height: 300px; background: var(--golden); bottom: -80px; left: -80px; }
+  .deco-3 { width: 180px; height: 180px; background: var(--lavender); top: 20%; left: 5%; }
+  .deco-4 { width: 120px; height: 120px; background: var(--mint); bottom: 20%; right: 8%; }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--butter);
+    border: 2px solid var(--golden);
+    border-radius: 50px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    color: var(--dark-brown);
+    line-height: 1.05;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero h1 span {
+    color: var(--deep-rose);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--teal);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-tagline em {
+    font-style: italic;
+    color: var(--deep-rose);
+    font-weight: 400;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: var(--deep-rose);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 0.85rem 2.2rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--rose); transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--deep-rose);
+    border: 2px solid var(--deep-rose);
+    border-radius: 50px;
+    padding: 0.85rem 2.2rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover { background: var(--blush); color: white; border-color: var(--blush); transform: translateY(-2px); }
+
+  .hero-floaties {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-float-item {
+    background: white;
+    border-radius: 16px;
+    padding: 0.7rem 1.2rem;
+    border: 1.5px solid var(--blush);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-mid);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    box-shadow: 0 2px 12px rgba(200,80,100,0.08);
+  }
+
+  .float-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* ---- SECTION BASE ---- */
+  section { padding: 5rem 2rem; }
+
+  .section-container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--dark-brown);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title span { color: var(--deep-rose); font-style: italic; }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--text-light);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 3rem;
+  }
+
+  .wavy-divider {
+    text-align: center;
+    font-size: 1.5rem;
+    letter-spacing: 0.5rem;
+    color: var(--blush);
+    margin: 1rem 0 3rem;
+  }
+
+  /* ---- SWEET INTUITION (CAKES) ---- */
+  #cakes { background: var(--warm-white); }
+
+  .subsection-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .subsection-pill {
+    background: var(--blush);
+    color: var(--dark-brown);
+    border-radius: 50px;
+    padding: 0.4rem 1.2rem;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    white-space: nowrap;
+  }
+
+  .subsection-line {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(to right, var(--blush), transparent);
+  }
+
+  .cake-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .cake-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1.5px solid rgba(244,167,185,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+
+  .cake-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(200,80,100,0.12);
+  }
+
+  .cake-img-wrap {
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .cake-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.4s ease;
+  }
+
+  .cake-card:hover .cake-img-wrap img { transform: scale(1.04); }
+
+  .cake-tag {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: var(--deep-rose);
+    color: white;
+    border-radius: 50px;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .cake-info {
+    padding: 1.2rem 1.4rem 1.5rem;
+  }
+
+  .cake-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--dark-brown);
+    margin-bottom: 0.35rem;
+  }
+
+  .cake-desc {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* Cookie section */
+  .cookie-banner {
+    background: linear-gradient(135deg, var(--butter) 0%, #FDEBC8 100%);
+    border-radius: 24px;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 2rem;
+    border: 1.5px solid var(--golden);
+  }
+
+  .cookie-banner-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--dark-brown);
+    margin-bottom: 0.6rem;
+  }
+
+  .cookie-banner-text p {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .cookie-banner-img {
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+
+  .cookie-banner-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---- ABOUT ISA ---- */
+  #about {
+    background: linear-gradient(160deg, #FDE8F0 0%, var(--cream) 60%);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-img-wrap {
+    position: relative;
+  }
+
+  .about-img-frame {
+    border-radius: 24px;
+    overflow: hidden;
+    border: 4px solid white;
+    box-shadow: 0 8px 40px rgba(200,80,100,0.15);
+    width: 75%;
+    margin: 0 auto;
+    background: var(--cream);
+  }
+
+  .about-img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .about-deco-blob {
+    position: absolute;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: var(--butter);
+    border: 3px solid var(--golden);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 0.9rem;
+    color: var(--amber);
+    text-align: center;
+    font-weight: 700;
+    bottom: -30px;
+    right: -20px;
+    padding: 1rem;
+    line-height: 1.3;
+    z-index: 2;
+  }
+
+  .about-content {}
+
+  .about-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--deep-rose);
+    border-left: 4px solid var(--blush);
+    padding-left: 1.2rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .about-body {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-body strong {
+    color: var(--dark-brown);
+    font-weight: 700;
+  }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .about-tag {
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .tag-rose { background: #FDE8EF; color: var(--deep-rose); }
+  .tag-teal { background: #E0F2EE; color: var(--teal); }
+  .tag-gold { background: #FEF3D0; color: var(--amber); }
+  .tag-lavender { background: #EDE6F8; color: var(--lilac); }
+
+  /* ---- ORDER SECTION ---- */
+  #order {
+    background: var(--warm-white);
+  }
+
+  .order-wrap {
+    background: linear-gradient(135deg, var(--deep-rose) 0%, var(--rose) 100%);
+    border-radius: 28px;
+    padding: 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .order-wrap::before {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    top: -100px; right: -100px;
+  }
+
+  .order-wrap::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    bottom: -60px; left: -60px;
+  }
+
+  .order-wrap h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 0.6rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .order-wrap p {
+    color: rgba(255,255,255,0.88);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .order-form {
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+    text-align: left;
+  }
+
+  .order-form input,
+  .order-form textarea,
+  .order-form select {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.95);
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    outline: none;
+    transition: box-shadow 0.2s;
+  }
+
+  .order-form input:focus,
+  .order-form textarea:focus {
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.5);
+  }
+
+  .order-form textarea { min-height: 120px; resize: vertical; }
+
+  .order-form input::placeholder,
+  .order-form textarea::placeholder { color: var(--text-light); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .btn-submit {
+    background: white;
+    color: var(--deep-rose);
+    border: none;
+    border-radius: 50px;
+    padding: 0.9rem 2rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+  .order-note {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.82rem;
+    margin-top: 1rem;
+    text-align: center;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--dark-brown);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 2.5rem 2rem;
+  }
+
+  .footer-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--blush);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sub {
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    opacity: 0.5;
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .cookie-banner { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .order-wrap { padding: 2.5rem 1.5rem; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.75rem; }
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .hero-floaties .hero-float-item:nth-child(1) { animation: float 3.5s ease-in-out infinite; }
+  .hero-floaties .hero-float-item:nth-child(2) { animation: float 4s ease-in-out infinite 0.5s; }
+  .hero-floaties .hero-float-item:nth-child(3) { animation: float 3.8s ease-in-out infinite 1s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#home">Isa's Intuition Bakery</a>
+  <ul class="nav-links">
+    <li><a href="#cakes">Our Treats</a></li>
+    <li><a href="#about">About Isa</a></li>
+    <li><a href="#order">Order</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-deco deco-1"></div>
+  <div class="hero-deco deco-2"></div>
+  <div class="hero-deco deco-3"></div>
+  <div class="hero-deco deco-4"></div>
+
+  <div class="hero-badge">✦ Made with love in New Jersey ✦</div>
+
+  <h1>Isa's <span>Intuition</span><br>Bakery</h1>
+  <p class="hero-sub">Where every bite feels like coming home</p>
+  <p class="hero-tagline">
+    Every cake tells a story. <em>This one's hers.</em>
+  </p>
+
+  <div class="hero-cta-group">
+    <a href="#cakes" class="btn-primary">See Our Treats</a>
+    <a href="#order" class="btn-secondary">Order a Cake</a>
+  </div>
+
+  <div class="hero-floaties">
+    <div class="hero-float-item">
+      <span class="float-dot" style="background:#E8728A;"></span>
+      Handcrafted with love
+    </div>
+    <div class="hero-float-item">
+      <span class="float-dot" style="background:#F2C94C;"></span>
+      Every order, one of a kind
+    </div>
+    <div class="hero-float-item">
+      <span class="float-dot" style="background:#4A9B8E;"></span>
+      Fresh ingredients
+    </div>
+  </div>
+</section>
+
+<!-- CAKES & TREATS -->
+<section id="cakes">
+  <div class="section-container">
+    <div class="section-label">✦ The Gallery ✦</div>
+    <h2 class="section-title">Isa's <span>Sweet Intuition</span></h2>
+    <p class="section-desc">Gorgeous on the outside, impossibly moist on the inside. Every cake is a little work of art.</p>
+
+    <div class="subsection-header">
+      <div class="subsection-pill">🎂 Signature Cakes</div>
+      <div class="subsection-line"></div>
+    </div>
+
+    <div class="cake-grid">
+
+      <div class="cake-card">
+        <div class="cake-img-wrap">
+          <img src="IMG_7539.jpeg" alt="Carrot Cake" />
+          <span class="cake-tag">Fan Favorite</span>
+        </div>
+        <div class="cake-info">
+          <div class="cake-name">Classic Carrot Cake</div>
+          <p class="cake-desc">A dreamy cream cheese frosted carrot cake adorned with the cutest little piped carrots — as beautiful as it is delicious.</p>
+        </div>
+      </div>
+
+      <div class="cake-card">
+        <div class="cake-img-wrap">
+          <img src="IMG_7550.PNG" alt="Coconut Pineapple Cake" />
+          <span class="cake-tag">Tropical</span>
+        </div>
+        <div class="cake-info">
+          <div class="cake-name">Coconut Pineapple Cake</div>
+          <p class="cake-desc">Fluffy layers coated in shredded coconut, topped with fresh pineapple rings and cherries. A tropical escape in every bite.</p>
+        </div>
+      </div>
+
+      <div class="cake-card">
+        <div class="cake-img-wrap">
+          <img src="IMG_7549.PNG" alt="Red Velvet Cake" />
+          <span class="cake-tag">Showstopper</span>
+        </div>
+        <div class="cake-info">
+          <div class="cake-name">Red Velvet Cake</div>
+          <p class="cake-desc">Classic red velvet with silky cream cheese frosting, crowned with fresh raspberries. Stunning to look at, impossible to resist.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COOKIES SECTION -->
+    <div class="subsection-header">
+      <div class="subsection-pill" style="background: var(--butter); color: var(--dark-brown);">🍪 Isa's Rising Intuition</div>
+      <div class="subsection-line" style="background: linear-gradient(to right, var(--golden), transparent);"></div>
+    </div>
+
+    <div class="cookie-banner">
+      <div class="cookie-banner-text">
+        <h3>Cookies &amp; Baked Goods</h3>
+        <p>Beyond the cakes, Isa turns out bakery staples that'll ruin every other cookie for you. Thick, chewy, packed with chocolate — baked fresh with the same love and intuition she puts into everything.</p>
+        <br>
+        <p>From chocolate chip and white chip to gooey double-chocolate cookies fresh from the oven — the kind you need a tall glass of milk for.</p>
+      </div>
+      <div class="cookie-banner-img">
+        <img src="IMG_7552.PNG" alt="Assorted Cookies" />
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+      <div class="cake-card">
+        <div class="cake-img-wrap" style="aspect-ratio: 3/2;">
+          <img src="IMG_7557.PNG" alt="Chocolate Chip Cookie Plate" style="object-position: center 40%;" />
+        </div>
+        <div class="cake-info">
+          <div class="cake-name">Mixed Chip Cookies</div>
+          <p class="cake-desc">Thick, golden, and loaded with chocolate and white chips. Crisp edges, soft centers — exactly how cookies should be.</p>
+        </div>
+      </div>
+      <div class="cake-card">
+        <div class="cake-img-wrap" style="aspect-ratio: 3/2;">
+          <img src="IMG_7556.PNG" alt="Double Chocolate Cookie" style="object-position: center 70%;" />
+        </div>
+        <div class="cake-info">
+          <div class="cake-name">Double Chocolate Chunk</div>
+          <p class="cake-desc">A gooey, fudgy cookie that practically melts. Best enjoyed warm with a cold glass of milk — Lorelai Gilmore would approve.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT ISA -->
+<section id="about">
+  <div class="section-container">
+    <div class="section-label">✦ The Baker Behind It All ✦</div>
+    <h2 class="section-title">Meet <span>Isa</span></h2>
+    <div class="wavy-divider">~ ~ ~</div>
+
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img-frame">
+          <div style="overflow:hidden;">
+            <img src="IMG_7555.PNG" alt="Isa" style="width:100%; display:block;" />
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <p class="about-quote">"Give me a vision and I'll bake you something better than you ever imagined."</p>
+
+        <p class="about-body">
+          Isa grew up in <strong>Oradell, New Jersey</strong> — the kind of town where everyone knows your name and the smell of something baking is basically a love language. From as far back as she can remember, Isa was in the kitchen, flour-dusted and completely in her element.
+        </p>
+
+        <p class="about-body">
+          Friends and family didn't just enjoy her creations — they <em>raved</em> about them. Word spread fast. Birthdays weren't complete without an Isa cake. Holidays meant her cookies were first to disappear. There's something about the way she bakes — with instinct, with joy, with that <strong>je ne sais quoi</strong> that no recipe can teach.
+        </p>
+
+        <p class="about-body">
+          After graduating from <strong>James Madison University</strong>, Isa turned her lifelong passion into something real. She's known for her gorgeous designs and ridiculously moist cakes — the kind that make people close their eyes on the first bite. She doesn't follow your recipe. She takes your idea and puts her spin on it, and somehow it's always more magical than what you pictured.
+        </p>
+
+        <p class="about-body">
+          When she's not baking, you might find her rewatching Gilmore Girls for the hundredth time, cozied up with a tea, listening to music, and daydreaming about the next flavor she wants to try.
+        </p>
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="section-container">
+    <div class="order-wrap">
+      <h2>Order Your Dream Cake ✨</h2>
+      <p>Tell Isa what you're envisioning — a flavor, a vibe, a color scheme, a feeling — and she'll take it from there. No two cakes are ever the same.</p>
+
+      <form class="order-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <input type="text" placeholder="Your name" required />
+          <input type="email" placeholder="Your email" required />
+        </div>
+        <input type="tel" placeholder="Phone number (optional)" />
+        <input type="text" placeholder="What's the occasion? (birthday, wedding, just because...)" />
+        <textarea placeholder="Describe your vision! Flavors, colors, theme, size — don't hold back. Isa's got this. ✨" required></textarea>
+        <button type="submit" class="btn-submit">Send My Request →</button>
+      </form>
+
+      <p class="order-note">Isa reviews every request personally and will reach out to discuss the details. Custom orders are her specialty — the more creative, the better!</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Isa's Intuition Bakery</span>
+  <p class="footer-sub">Oradell, New Jersey ✦ Made from scratch, made with love</p>
+  <p class="footer-copy">© 2025 Isa's Intuition Bakery. All rights reserved.</p>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = 'Sent! Isa will be in touch 🎂';
+    btn.style.background = '#c8f0e0';
+    btn.style.color = '#1a6b4a';
+    btn.disabled = true;
+    e.target.reset();
+  }
+</script>
+
+</body>
+</html>
